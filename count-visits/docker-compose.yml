@@ -1,0 +1,9 @@
+version: '3' #docker compose version
+services: 
+  redis-server:
+    image: 'redis'
+  node-app:
+    restart: on-failure # Restart policy when to restart container
+    build: .
+    ports:
+      - "4001:8081"
